@@ -214,7 +214,7 @@ const Testimonials = () => {
             </div>
             <h3 className="tst-heading">
               Loved by brands that{' '}
-              <span className="tst-heading-accent">refuse&nbsp;to&nbsp;compromise.</span>
+              <span className="tst-heading-accent">refuse to compromise.</span>
             </h3>
             {!loading && reviews.length > 0 && (
               <p className="tst-sub">{reviews.length}+ happy clients trust Mukesh Graphics</p>
@@ -338,6 +338,9 @@ const tstCss = `
   margin: 0 0 0.75rem;
 }
 .tst-heading-accent { color: #FF7B3B; }
+@media (min-width: 640px) {
+  .tst-heading-accent { white-space: nowrap; }
+}
 .tst-sub { font-size: 0.95rem; color: rgba(31,25,22,0.55); margin: 0; }
 .tst-cards-wrapper { min-height: 280px; }
 .tst-grid {
@@ -493,6 +496,11 @@ const tstCss = `
   .tst-section { padding:4rem 0 3.5rem; }
   .tst-modal-grid { grid-template-columns:1fr; }
   .tst-modal-header,.tst-modal-grid { padding:1.25rem; }
+}
+@media (max-width:480px) {
+  .tst-heading { font-size: 2rem; }
+  .tst-card { padding: 1.5rem; }
+  .tst-card-text { overflow-wrap: break-word; }
 }
 `;
 

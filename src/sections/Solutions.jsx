@@ -122,18 +122,28 @@ const Solutions = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5"
-          style={{ gridAutoFlow: 'dense', gridAutoRows: '220px' }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 grid-flow-dense md:auto-rows-[220px]"
         >
           {solutions.map((solution, idx) => (
             <motion.div 
               variants={fadeInUp}
               key={idx} 
-              className={`p-7 rounded-3xl bg-[#0A0A0A] border border-white/5 hover:border-brand-orange/50 hover:shadow-[0_8px_30px_rgba(255,127,63,0.15)] hover:-translate-y-2 transition-all duration-500 group cursor-pointer flex flex-col justify-between h-full relative overflow-hidden ${solution.span}`}
+              className={`p-0 md:p-7 rounded-3xl bg-[#0A0A0A] border border-white/5 hover:border-brand-orange/50 hover:shadow-[0_8px_30px_rgba(255,127,63,0.15)] md:hover:-translate-y-2 transition-all duration-500 group cursor-pointer flex flex-col justify-between h-full relative overflow-hidden ${solution.span}`}
             >
-              {/* Background product image — brightens on hover */}
+              {/* Mobile product image — clearly visible without needing hover */}
               {solution.img && (
-                <div className="absolute inset-0 rounded-3xl overflow-hidden">
+                <div className="md:hidden w-full h-44 overflow-hidden shrink-0 border-b border-white/5">
+                  <img
+                    src={solution.img}
+                    alt={solution.title}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              )}
+
+              {/* Desktop background product image — brightens on hover */}
+              {solution.img && (
+                <div className="hidden md:block absolute inset-0 rounded-3xl overflow-hidden">
                   <img
                     src={solution.img}
                     alt={solution.title}
@@ -144,17 +154,17 @@ const Solutions = () => {
                 </div>
               )}
 
-              {/* Icon + arrow — fade slightly on hover */}
-              <div className="flex justify-between items-start mb-8 relative z-10 group-hover:opacity-40 group-hover:blur-[1px] transition-all duration-400">
-                <div className="w-[50px] h-[50px] rounded-full bg-[#1a0f08] flex items-center justify-center text-brand-orange">
+              {/* Icon + arrow — fade slightly on desktop hover */}
+              <div className="flex justify-between items-start px-5 pt-5 mb-4 md:px-0 md:pt-0 md:mb-8 relative z-10 md:group-hover:opacity-40 md:group-hover:blur-[1px] transition-all duration-400">
+                <div className="w-11 h-11 md:w-[50px] md:h-[50px] rounded-full bg-[#1a0f08] flex items-center justify-center text-brand-orange">
                   {solution.icon}
                 </div>
                 <ArrowUpRight size={20} strokeWidth={1.5} className="text-gray-600" />
               </div>
 
-              {/* Text — blurs and fades on hover */}
-              <div className="relative z-10 group-hover:opacity-30 group-hover:blur-[2px] transition-all duration-400">
-                <h4 className="text-[1.35rem] font-serif font-bold mb-2 text-white">{solution.title}</h4>
+              {/* Text — blurs and fades on desktop hover */}
+              <div className="px-5 pb-5 md:px-0 md:pb-0 relative z-10 md:group-hover:opacity-30 md:group-hover:blur-[2px] transition-all duration-400">
+                <h4 className="text-[1.25rem] md:text-[1.35rem] font-serif font-bold mb-2 text-white">{solution.title}</h4>
                 <p className="text-[0.9rem] text-gray-400 leading-relaxed">{solution.desc}</p>
               </div>
             </motion.div>

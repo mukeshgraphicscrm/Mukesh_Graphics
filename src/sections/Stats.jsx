@@ -1,25 +1,69 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { useInView, animate } from 'framer-motion';
 
 const Counter = ({ from, to }) => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
+  const [hasStarted, setHasStarted] = useState(false);
   const [value, setValue] = useState(from);
 
   useEffect(() => {
-    if (isInView) {
-      const controls = animate(from, to, {
-        duration: 4,
-        ease: "easeOut",
-        onUpdate(value) {
-          setValue(Math.round(value));
-        }
-      });
-      return () => controls.stop();
-    }
-  }, [from, to, isInView]);
+    const el = ref.current;
+    if (!el || hasStarted) return;
 
-  return <span ref={ref}>{value.toLocaleString()}</span>;
+    const triggerIfVisible = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        setHasStarted(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (triggerIfVisible()) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setHasStarted(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(el);
+    window.addEventListener('scroll', triggerIfVisible, { passive: true });
+    window.addEventListener('resize', triggerIfVisible, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', triggerIfVisible);
+      window.removeEventListener('resize', triggerIfVisible);
+    };
+  }, [hasStarted]);
+
+  useEffect(() => {
+    if (!hasStarted) return;
+
+    const duration = 2500;
+    const startTime = performance.now();
+    let rafId;
+
+    const tick = (now) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setValue(Math.round(from + (to - from) * eased));
+
+      if (progress < 1) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [from, to, hasStarted]);
+
+  return <span ref={ref} className="inline-block tabular-nums">{value.toLocaleString()}</span>;
 };
 
 const Stats = () => {
