@@ -20,7 +20,7 @@ const galleryItems = [
   { src: '/images/img_punjabi_cup.jpeg', label: 'Punjabi Cup', cat: 'Ice Cream Packaging' },
 ];
 
-const GalleryCard = ({ item, className = '' }) => {
+const GalleryCard = ({ item, className = '', imgClassName = 'object-center' }) => {
   const [hovered, setHovered] = useState(false);
   return (
     <motion.div
@@ -32,7 +32,7 @@ const GalleryCard = ({ item, className = '' }) => {
       <img
         src={item.src}
         alt={item.label}
-        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+        className={`w-full h-full object-cover ${imgClassName} group-hover:scale-105 transition-transform duration-700 ease-out`}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
       <div className="absolute bottom-5 left-5 right-5 opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-4 group-hover:translate-y-0">
@@ -84,7 +84,7 @@ const Gallery = () => {
           <div className="flex flex-col gap-5">
             <GalleryCard item={galleryItems[0]} className="aspect-[3/4] w-full" />
             <GalleryCard item={galleryItems[1]} className="aspect-square w-full" />
-            <GalleryCard item={galleryItems[2]} className="aspect-[4/3] w-full" />
+            <GalleryCard item={galleryItems[2]} className="aspect-[4/3] w-full" imgClassName="object-[50%_70%]" />
           </div>
 
           {/* Column 2 — short + tall + short */}
@@ -98,7 +98,7 @@ const Gallery = () => {
           <div className="flex flex-col gap-5">
             <GalleryCard item={galleryItems[6]} className="aspect-square w-full" />
             <GalleryCard item={galleryItems[7]} className="aspect-[3/4] w-full" />
-            <GalleryCard item={galleryItems[8]} className="aspect-[4/3] w-full" />
+            <GalleryCard item={galleryItems[8]} className="aspect-[4/3] w-full" imgClassName="object-[50%_75%]" />
           </div>
         </motion.div>
 
